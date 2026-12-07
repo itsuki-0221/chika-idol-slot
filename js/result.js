@@ -911,13 +911,16 @@
   }
   function shareText(R) {
     var fol = R.pre ? "享年 " + R.age + "歳／" + R.rank : "フォロワー " + comma(R.followers) + "人／" + R.rank, url = siteUrl();
+    // 芸名は自由に付けられるので、ほかの人へのメンションやリンクにならないようにする
+    var me = R.pre ? "" : Array.from(String(R.idolName || "").replace(/[@＠]/g, "").replace(/\./g, "・").replace(/\s+/g, " ").trim()).slice(0, 12).join("");
+    /* 長すぎる時に落とす順：誘いの一言 → 結末の一言 → 芸名。結末名・ハッシュタグ・メンション・URL は必ず残す */
     function make(drop) {
-      var L = ["地下アイドルスロットを回した結果"], me = R.pre ? "" : Array.from(String(R.idolName || "").replace(/\s+/g, " ").trim()).slice(0, 12).join("");
-      if (me) L.push("『" + me + "』の結末は…");
+      var L = ["地下アイドルスロットを回した結果"];
+      if (me && drop < 3) L.push("『" + me + "』の結末は…");
       L.push("『" + R.name + "』");
-      if (R.shareLine && drop < 3) L.push(R.shareLine);
+      if (R.shareLine && drop < 2) L.push(R.shareLine);
       L.push("", fol); if (drop < 1) L.push("お前はどこまで伸ばせる？");
-      L.push("#地下アイドルスロット"); if (drop < 2) L.push("制作 @fukusosu_world");
+      L.push("#地下アイドルスロット", "制作 @fukusosu_world");
       if (url) L.push(url);
       return L.join("\n");
     }
@@ -957,7 +960,11 @@
         dl.hidden = INAPP; sh.hidden = !canShare();
       }, function () { if (my === R && kind === k) { h.textContent = "画像の保存"; msg.textContent = "画像を作れませんでした。もう一度押してください。"; } });
     }
-    function share() { if (!canShare()) { msg.textContent = "ここでは共有を使えません。画像を長押しして保存してください。"; return; } navigator.share({ files: [file()] }).catch(function () {}); }
+    function share() { if (!canShare()) { msg.textContent = "ここでは共有を使えません。画像を長押しして保存してください。"; return; } 
+      // 画像と一緒に、X と同じ文（メンション・ハッシュタグ・URL）も渡す。文を断る端末では画像だけ
+      var f = [file()], both = { files: f, text: shareText(R) }, ok = !!safe(function () { return navigator.canShare(both); });
+      navigator.share(ok ? both : { files: f }).catch(function (e) { if (ok && e && e.name !== "AbortError") return navigator.share({ files: f }); }).catch(function () {});
+    }
     function down() { if (!card) return; var a = el("a"); a.href = card.url; a.download = "chika-idol-" + kind + ".jpg"; d.body.appendChild(a); a.click(); d.body.removeChild(a); msg.textContent = "保存を始めました。出ない時は、画像を長押ししてください。"; }
     function close() { o.classList.add("hidden"); if (byKey) safe(function () { back.focus({ preventScroll: true }); }); }
     return { open: function (r) { R = r; back = d.activeElement; o.classList.remove("hidden"); bx.scrollTop = 0; pickKind("tall"); bx.tabIndex = -1; safe(function () { (byKey ? x : bx).focus({ preventScroll: true }); }); }, close: close };
