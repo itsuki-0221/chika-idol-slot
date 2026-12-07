@@ -14,7 +14,7 @@
 
   /* ================= 設定 ================= */
   w.ADS = {
-    enabled: false,
+    enabled: true,
     items: [
       {
         id: "audition",
