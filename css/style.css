@@ -354,8 +354,24 @@ body[data-heat="3"].is-spin .mq-tag { color: var(--heat-3); }
 .ev-more { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; padding-top: 14px; text-align: center; font-size: 12px; line-height: 14px; color: var(--bone); background: linear-gradient(0deg, var(--panel) 40%, rgba(22, 16, 24, 0)); pointer-events: none; opacity: 0; }
 .is-over > .ev-more { opacity: 1; }
 .is-end > .ev-more { opacity: 0; }
-.card .ev-tag, .card .reveal-grid, .card .income-panel { display: none; }
-.card .reveal-head { display: none; }
+.card .ev-tag, .card .income-panel { display: none; }
+/* 能力6つの発表（審査・デビュー）：3つ×2段。入らない時は見出しごと隠す（.no-reveal） */
+.card .reveal-head { margin: 8px 0 2px !important; font-size: 12px; line-height: 18px; font-weight: 700 !important; color: var(--dim); }
+.reveal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.reveal-head + .reveal-grid { margin-top: 0; }
+.reveal-cell { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: 3px 8px; border-radius: 4px; background: rgba(243, 236, 226, .07); }
+.reveal-name { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--bone); white-space: nowrap; }
+.reveal-val { font: 400 18px/18px var(--f-num); color: var(--bone); }
+.reveal-cell.is-85 .reveal-val { color: var(--gold); }
+.reveal-label { grid-column: 1 / -1; font-size: 12px; line-height: 15px; color: var(--dim); white-space: nowrap; letter-spacing: -.03em; overflow: hidden; }
+.reveal-label.is-max { color: var(--gold); }
+.fk-q .deltas { margin-top: 5px; }
+@container (max-height: 649px) { .reveal-cell { padding: 1px 8px 2px; } .reveal-label { line-height: 14px; } .card .reveal-head { margin: 5px 0 1px !important; } .fk-q .card p { line-height: 23px; } }
+.reveal-next { display: none; }
+.card.no-reveal .reveal-head, .card.no-reveal .reveal-grid { display: none; }
+.card .reinc-badge { display: inline-block; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); font-size: 12px; line-height: 22px; font-weight: 700; }
+.card .career-line > div { color: var(--dim); }
+.card > p:empty { display: none; }
 .card h2 { font-size: var(--fs-h); font-weight: 900; line-height: 24px; margin-bottom: 4px; text-wrap: pretty; }
 .card p { font-size: var(--fs-body); line-height: var(--lh-body); line-break: strict; overflow-wrap: anywhere; }
 .card p .note { display: block; margin-top: 6px; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--dim); }

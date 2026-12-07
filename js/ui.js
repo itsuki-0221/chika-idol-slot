@@ -94,11 +94,29 @@
   function forkArt() {
     var main = $id("fk-main"), art = $id("fk-art"), img = $id("fk-img");
     main.classList.remove("no-art");
+    tryReveal();
     var o = S && young() ? scene(S.phase) : null, ok = !!(o && o.ok), room = art.clientHeight;
     if (ok && img.getAttribute("src") !== o.src) img.src = o.src;
     img.hidden = !ok; art.classList.toggle("has-img", ok);
-    main.classList.toggle("no-art", room < (ok ? 100 : 120));
+    main.classList.toggle("no-art", room < (ok ? 84 : 120));
     stageView(); fit();
+  }
+  /* 審査シートなどの能力6つ（エンジンの revealStatsHtml）：見出しに印を付け、縦に入らない時は見出しごと隠す */
+  wrap("revealStatsHtml", function (org) { return function () { Promise.resolve().then(reveal); return org(); }; });
+  function tryReveal() {
+    if (!card.querySelector(".reveal-grid")) return;
+    card.classList.remove("no-reveal"); card.classList.toggle("no-reveal", stageEl.scrollHeight > stageEl.clientHeight + 1);
+  }
+  function reveal() {
+    var g = card.querySelector(".reveal-grid");
+    card.classList.remove("no-reveal");
+    if (!g) return;
+    var h = g.previousElementSibling, t = g.nextElementSibling;
+    if (h && h.tagName === "P" && h.style.fontWeight) h.className = "reveal-head";
+    if (t && t.querySelector(".reinc-badge")) t.className = "career-line";
+    [].forEach.call(g.querySelectorAll(".reveal-label.top"), function (x) { x.className = "reveal-label is-max"; }); /* .top は上の帯の名前とぶつかる */
+    [].forEach.call(g.children, function (c) { c.classList.toggle("is-85", +c.querySelector(".reveal-val").textContent >= 85); });
+    fitSeq = ""; if (cur === "fork") forkArt(); else fit();
   }
   /* 文がはみ出しているか */
   var fitSeq = "";
@@ -111,6 +129,7 @@
       evbox.classList.toggle("is-big", !card.querySelector(".birth-row"));
       if (hh) { hh.classList.remove("is-long"); if (hh.offsetHeight > 34) hh.classList.add("is-long"); }
       if (stageEl.scrollHeight > stageEl.clientHeight) evbox.classList.remove("is-big");
+      tryReveal();
     }
     var over = stageEl.scrollHeight - stageEl.clientHeight > 4;
     p.classList.toggle("is-over", over);
@@ -945,6 +964,7 @@
       if (!box) { box = D.createElement("dl"); box.id = "u-facts"; box.className = "facts"; $id("warnings").after(box); }
       box.innerHTML = (idol() ? "" : fact("いまの場所", placeText())) + (idol() && S.idolName ? fact("芸名", S.idolName) : "") + (idol() ? fact("称号", fameRank(false)) + fact("活動回数", S.idolSpins + "回") + (S.transfers ? fact("転生（移籍）", S.transfers + "回") : "") : "");
       D.querySelector(".st-idol").hidden = !idol();
+      [].forEach.call(D.querySelectorAll(".st-idol .facts > div"), function (x) { x.hidden = !x.lastElementChild.textContent.trim(); });
     }
     if (id === "abil" && S) $id("u-abil").innerHTML = FEEL_DEFS.map(function (d) {
       var v = S.st[d.key], on = statShown(d.key), b = abilityBandInfo(v);
