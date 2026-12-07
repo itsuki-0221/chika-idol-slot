@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0B080C" />
+  <title>地下アイドルスロット｜0歳から回す人生圧縮ゲーム</title>
+  <meta name="description" content="0歳から回すだけで、地下アイドルの一生が数分で終わる無料ブラウザゲーム。武道館か、解雇か、運営の夜逃げか。結末は全20種。スマホで遊べて、アプリは不要です。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="地下アイドルスロット" />
+  <meta property="og:title" content="地下アイドルスロット｜武道館か、解雇か、運営の夜逃げか。" />
+  <meta property="og:description" content="押すだけで、地下アイドルの一生が終わる。フォロワーは何人まで伸びる？" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://itsuki-0221.github.io/chika-idol-slot/" />
+  <meta property="og:url" content="https://itsuki-0221.github.io/chika-idol-slot/" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:image" content="https://itsuki-0221.github.io/chika-idol-slot/assets/ogp.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="地下アイドルスロット。同じアイドルの3つの人生。武道館か、解雇か、運営の夜逃げか。" />
+  <meta name="twitter:image" content="https://itsuki-0221.github.io/chika-idol-slot/assets/ogp.png" />
+  <meta name="twitter:site" content="@fukusosu_world" />
+  <link rel="icon" href="assets/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="地下アイドル" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 書体は後から差し替える（届く前でも、題名とボタンは押せる） -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/result.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body data-scr="title" data-phase="none">
+  <!-- 客席（stage.js が描く） -->
+  <canvas id="crowd" aria-hidden="true"></canvas>
+
+  <main class="app" id="phone">
+
+    <!-- ======= タイトル ======= -->
+    <section class="scr scr-title" id="screen-title" aria-label="タイトル">
+      <p class="tt-kick">人生圧縮スロット</p>
+      <div class="tt-win" id="tt-win" role="img" aria-label="同じアイドルの3つの人生。武道館か、解雇か、運営の夜逃げか。">
+        <div class="tw is-gold"><div class="tw-reel"><div class="tw-strip"></div></div><p class="tw-tag"><b>武道館か、</b><em>0.2<small>%</small></em></p></div>
+        <div class="tw"><div class="tw-reel"><div class="tw-strip"></div></div><p class="tw-tag"><b>解雇か、</b><em>13<small>%</small></em></p></div>
+        <div class="tw"><div class="tw-reel"><div class="tw-strip"></div></div><p class="tw-tag"><b>運営の夜逃げか。</b><em>3.5<small>%</small></em></p></div>
+      </div>
+      <div class="tt-body">
+        <h1 class="tt-logo game-title" aria-label="地下アイドルスロット"><span class="tt-l1" aria-hidden="true">地下アイドル</span><span class="tt-l2" aria-hidden="true">スロット</span></h1>
+        <p class="tt-best" id="tt-best"></p>
+        <input class="tt-name" id="in-name" type="text" inputmode="text" enterkeyhint="go" maxlength="30" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="芸名を入れる（空ならおまかせ）" aria-label="芸名（10文字まで・空ならおまかせ）" />
+        <button class="btn-go" id="btn-start" type="button"><b>人生スタート</b><small id="tt-life">1回目の人生</small></button>
+        <nav class="tt-foot" aria-label="メニュー">
+          <button class="lnk" type="button" data-sheet="howto">遊び方</button>
+          <button class="lnk" type="button" id="btn-zukan">結末図鑑 <span id="tt-zukan">0／20</span></button>
+          <button class="lnk" type="button" data-sheet="rank">ランキング</button>
+          <button class="lnk lnk-biz" id="btn-biz" type="button" hidden>広告主の企業様 募集中</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ======= 遊ぶ画面 ======= -->
+    <section class="scr scr-play" id="scr-play" aria-label="遊ぶ画面">
+      <header class="top hud" id="hud">
+        <span class="me" id="u-me" aria-hidden="true"></span>
+        <div class="top-txt">
+          <p class="top-1"><b><span id="u-age">0</span>歳</b><em id="u-name"></em><span id="u-days"></span></p>
+          <p class="top-2"><span class="top-place" id="u-place"></span><span class="tape" id="u-warn" role="status"></span></p>
+        </div>
+      </header>
+      <div class="rail" id="rail" aria-hidden="true"></div>
+
+      <div class="cab" id="cab">
+        <!-- C1 見出しの帯 -->
+        <div class="marquee" id="marquee">
+          <span class="mq-hold" id="mq-hold"><span class="hold-ball h0" id="hold-ball"></span><span class="hold-name" id="hold-name">通常</span></span>
+          <span class="mq-tag" id="u-tag"></span>
+          <span class="giji-label" id="giji-label"></span>
+          <span class="mq-rush" id="u-rush"><span class="mq-bars"><i></i><i></i><i></i><i></i></span><b><small>ラッシュ合計</small><span id="u-rushsum">+0人</span></b><em id="u-rushleft"></em></span>
+        </div>
+        <!-- C2 客席の窓（リールと客席） -->
+        <div class="win" id="win">
+          <div class="reels" id="reels">
+            <div class="reel-row">
+              <div class="reel" id="reel0" role="img" aria-label="星"></div>
+              <div class="reel" id="reel1" role="img" aria-label="マイク"></div>
+              <div class="reel" id="reel2" role="img" aria-label="チェキ"></div>
+            </div>
+          </div>
+          <div class="fans" id="u-fans"><span>常連 <b id="fans-num">0</b></span><i id="u-fansd"></i></div>
+          <div class="crowd-say" id="u-crowd"></div>
+        </div>
+        <div class="shout" id="shout" aria-hidden="true"></div>
+        <!-- C3 出来事の文 -->
+        <div class="evbox" id="evbox"><div class="stage" id="stage"><div class="card" id="card" aria-live="polite"></div></div><span class="ev-more" aria-hidden="true">▼</span></div>
+        <!-- C4 能力6つ -->
+        <button class="stats" id="stats" type="button" data-sheet="abil" aria-label="能力をくわしく見る"></button>
+        <div class="cab-foot" aria-hidden="true"></div>
+      </div>
+
+      <!-- D 下の3つ組。#btn-main は帯いっぱいの当たり、見た目は .spin -->
+      <footer class="console actionbar" id="console">
+        <button class="spin-hit" id="btn-main" type="button">人生スタート</button>
+        <div class="c-left">
+          <span class="c-delta" id="u-fold"></span>
+          <span class="c-num" id="fol-num">0</span>
+          <span class="c-num c-young" id="u-top">–</span>
+          <span class="c-lab" id="u-flab">個人フォロワー</span>
+        </div>
+        <div class="c-mid"><span class="spin" id="spin"><b id="u-spin">まわす</b></span></div>
+        <div class="c-right">
+          <div class="c-next" id="u-next"></div>
+          <button class="btn-skip hidden" id="btn-skip" type="button">デビューまでスキップ</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ======= 選択肢 ======= -->
+    <section class="scr scr-fork" id="scr-fork" aria-label="選択">
+      <header class="top fk-top">
+        <span class="me" id="fk-me" aria-hidden="true"></span>
+        <div class="top-txt">
+          <p class="top-1"><b><span id="fk-age">0</span>歳</b><em id="fk-name"></em><span id="fk-days"></span></p>
+          <p class="top-2"><span class="top-place" id="fk-place"></span><span class="tape" id="fk-warn" role="status"></span></p>
+        </div>
+      </header>
+      <div class="fk-main" id="fk-main">
+        <div class="fk-art" id="fk-art"><img id="fk-img" alt="" hidden /></div>
+        <div class="fk-panel">
+          <div class="fk-q" id="fk-q"></div>
+          <div class="choices" id="choices"></div>
+        </div>
+      </div>
+      <p class="fk-note"><span>さあ、どうする？　選んだら戻れません</span></p>
+    </section>
+
+    <!-- ======= 結末・結果（result.js が中身を作る） ======= -->
+    <section class="scr scr-end" id="scr-end" aria-label="結末"></section>
+    <section class="scr scr-result" id="scr-result" aria-label="結果"></section>
+
+    <!-- ======= 結末図鑑 ======= -->
+    <section class="scr scr-album" id="screen-zukan" aria-label="結末図鑑">
+      <header class="al-head"><h2>結末図鑑</h2><button class="btn-x" id="btn-zukan-close" type="button" aria-label="閉じる"></button></header>
+      <div class="al-body">
+        <div class="al-sum" id="al-sum"></div>
+        <div class="al-groups" id="al-groups"></div>
+        <details class="al-stages"><summary>到達した舞台 <span id="zukan-stages-count"></span></summary><div id="zukan-stages"></div></details>
+        <div class="legacy" hidden><span id="zukan-endings-count"></span><div id="zukan-endings"></div></div>
+      </div>
+    </section>
+
+    <!-- 右上の音（タイトル・遊ぶ画面・選択肢）とメニュー（遊ぶ画面・選択肢） -->
+    <div class="corner" id="corner">
+      <button class="ic ic-snd" id="btn-mute" type="button">音 ON</button>
+      <button class="ic ic-menu" id="btn-menu" type="button" data-sheet="menu" aria-label="メニュー"><i></i></button>
+    </div>
+
+    <!-- ======= 演出の層 ======= -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="flash-ov" id="flash-ov" aria-hidden="true"></div>
+    <div class="reach-ov" id="reach-ov" aria-hidden="true"><div class="reach-text" id="reach-text">リーチ！</div></div>
+    <div class="mega-cutin" id="mega-cutin" aria-hidden="true"><div class="mega-text" id="mega-text"></div><div class="mega-sub hidden" id="mega-sub"></div></div>
+    <div class="stamp-ov" id="stamp-ov" aria-hidden="true">解雇</div>
+    <div class="reinc-ov" id="reinc-ov" aria-hidden="true"><div class="reinc-count-big" id="reinc-ov-count"></div><div id="reinc-ov-flash"></div><div class="reinc-bonus-name" id="reinc-ov-name"></div><div class="reinc-bonus-desc" id="reinc-ov-desc"></div></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- ======= 下から出るシート ======= -->
+    <div class="sheets" id="sheets" hidden>
+      <div class="sheet-dim" data-close></div>
+
+      <div class="sheet" id="sheet-menu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+        <header><h2>メニュー</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b">
+          <button class="row" type="button" data-sheet="status" data-need="play">いまの状況</button>
+          <button class="row" type="button" data-sheet="abil" data-need="play">能力</button>
+          <button class="row" type="button" data-sheet="income" data-need="idol">月収の内訳</button>
+          <button class="row" type="button" data-sheet="howto">遊び方</button>
+          <button class="row" type="button" data-album>結末図鑑</button>
+          <button class="row" type="button" data-sheet="rank">今週のランキング</button>
+          <button class="row" type="button" data-sheet="credit">クレジット</button>
+          <button class="row is-quit" type="button" data-sheet="quit" data-need="play">最初からやり直す</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-quit" role="dialog" aria-modal="true" aria-label="最初からやり直す" hidden>
+        <header><h2>最初からやり直す</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b">
+          <p class="sheet-p">この人生をやめて、0歳に戻りますか？</p>
+          <button class="btn-go is-flat" type="button" data-close><b>この人生を続ける</b></button>
+          <button class="row is-quit" id="btn-quit" type="button">0歳に戻る</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-status" role="dialog" aria-modal="true" aria-label="いまの状況" hidden>
+        <header><h2>いまの状況</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b">
+          <div class="warnings" id="warnings"></div>
+          <div class="st-idol">
+            <h3>活動</h3>
+            <dl class="facts">
+              <div><dt>今回の増減</dt><dd class="fame-plus" id="fame-plus"></dd></div>
+              <div><dt>いまの舞台</dt><dd id="stage-name">―</dd></div>
+              <div><dt>グループフォロワー</dt><dd><span id="gfol-num">0</span><span id="growth-type"></span></dd></div>
+              <div><dt>年齢と所属</dt><dd><span id="age-line">0歳</span> <span id="base-line"></span></dd></div>
+              <div><dt>アイドル生活</dt><dd><span id="days-num">0</span>日目 <span class="days-plus" id="days-plus"></span></dd></div>
+              <div><dt>お金</dt><dd id="income-line"></dd></div>
+            </dl>
+            <div class="reinc-hud" id="reinc-hud"></div>
+          </div>
+          <div class="legacy" hidden><span id="phase-name"></span><span id="spin-count"></span><span class="st-banner" id="st-banner"></span></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-abil" role="dialog" aria-modal="true" aria-label="能力" hidden>
+        <header><h2>能力</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b"><div class="abil" id="u-abil"></div></div>
+      </div>
+
+      <div class="sheet" id="sheet-income" role="dialog" aria-modal="true" aria-label="月収の内訳" hidden>
+        <header><h2>月収の内訳</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b" id="u-income"><p class="sheet-p">まだ月収はありません。</p></div>
+      </div>
+
+      <div class="sheet" id="sheet-howto" role="dialog" aria-modal="true" aria-label="遊び方" hidden>
+        <header><h2>遊び方</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b">
+          <ol class="how3"><li>押すだけで、人生が進む。</li><li>客席の光が、ファンの数。</li><li>おいしい話は、だいたい罠。</li></ol>
+          <dl class="how6">
+            <div><dt>能力</dt><dd>0歳の出生ガチャから。容姿や歌唱など6つの能力は、ずっと数字で見えます。</dd></div>
+            <div><dt>裏の事情</dt><dd>金欠・やらかし・体力は見えません。危なくなった時だけ、警告が出ます。</dd></div>
+            <div><dt>拠点</dt><dd>名古屋と大阪は、東京より少ないフォロワーで上の箱に立てます。武道館の壁は全国共通。</dd></div>
+            <div><dt>月収</dt><dd>チェキのバックだけ。1枚1,500円のうち、本人に入るのは450円です。</dd></div>
+            <div><dt>ファン離れ</dt><dd>常連は毎月少しずつ離れます。炎上の直後や、年齢が上がる時期は、もっと。</dd></div>
+            <div><dt>転生</dt><dd>運が良ければ、別の事務所で再デビューできます。突然死した時は、その場で終わり。</dd></div>
+          </dl>
+          <p class="sheet-s">音が出ます。右上で消せます。</p>
+          <button class="row" type="button" data-sheet="credit">クレジット</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-rank" role="dialog" aria-modal="true" aria-label="今週のランキング" hidden>
+        <header><h2>今週のランキング<span class="rank-week" id="title-ranking-week"></span></h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b">
+          <p class="sheet-s" id="rank-msg"></p>
+          <div class="hidden" id="title-ranking-wrap"><div class="rank-list" id="title-ranking-list"></div></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-credit" role="dialog" aria-modal="true" aria-label="クレジット" hidden>
+        <header><h2>クレジット</h2><button class="btn-x" type="button" data-close aria-label="閉じる"></button></header>
+        <div class="sheet-b">
+          <dl class="facts">
+            <div><dt>制作</dt><dd><a href="https://x.com/fukusosu_world" target="_blank" rel="noopener">@fukusosu_world</a></dd></div>
+            <div><dt>支援してくれた方</dt><dd>もちまさん、かぜさん</dd></div>
+          </dl>
+          <p class="sheet-s">ありがとうございます！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rotate" aria-hidden="true"><p>縦にすると遊びやすいです。</p></div>
+  </main>
+
+  <!-- ======= 元の版の要素（エンジンが id で書き込む）。result.js が使う物はここから移してよい ======= -->
+  <div id="legacy-result" hidden>
+    <section class="result-wrap" id="screen-result">
+      <div class="result-ending" id="r-ending"></div>
+      <span class="result-rate" id="r-rate"></span>
+      <div class="result-days"><span id="r-fol">0</span><small> 人</small></div>
+      <span class="result-rank" id="r-rank"></span>
+      <div class="reinc-origin" id="r-reinc-origin"></div>
+      <div class="result-best" id="r-best"></div>
+      <p class="result-text" id="r-text"></p>
+      <div class="rank-box" id="online-rank-box">
+        <h3>週間ランキング</h3>
+        <p class="rank-note">結果は週間ランキングに自動で登録されます（強制参加・1プレイ1回のみ）。ニックネーム未設定の場合は「匿名」で載ります。</p>
+        <div class="rank-pbest" id="r-pbest"></div>
+        <div class="rank-status" id="rank-submit-status">ランキングに自動登録中…</div>
+        <p class="rank-note">ランキング表示名（次回プレイから反映・今回分は登録済みの名前で固定）</p>
+        <div class="rank-form"><input class="rank-input" id="rank-name" type="text" maxlength="12" placeholder="ニックネーム（任意・12文字まで）" autocomplete="off" /></div>
+        <div class="hidden" id="result-ranking-wrap">
+          <h3>今週のランキング<span class="rank-week" id="result-ranking-week"></span></h3>
+          <div class="rank-list" id="result-ranking-list"></div>
+        </div>
+      </div>
+      <div class="result-stats" id="r-stats"></div>
+      <div class="result-stats" id="r-career"></div>
+      <div class="supporters" id="r-legs"></div>
+      <div class="result-stats" id="r-ability"></div>
+      <!-- 投げ銭は出さない（id だけ残す） -->
+      <div id="r-support-inline"><p id="r-support-pitch"></p></div>
+      <div id="ofuse-box"><h3 id="ofuse-headline"></h3><p id="ofuse-pitch"></p></div>
+      <!-- 広告は ads.js（id だけ残す） -->
+      <div id="audition-box"></div>
+      <div id="ad-box"><p id="ad-copy"></p><a id="ad-link" rel="noopener nofollow sponsored" target="_blank"><span id="ad-product"></span><span id="ad-price"></span></a></div>
+    </section>
+    <div id="result-actions" class="hidden">
+      <button class="btn-reinc" id="btn-reinc" type="button">転生する（移籍）</button>
+      <button class="btn-line" id="btn-retire" type="button">引退する（最終結果）</button>
+      <button class="btn-line" id="btn-again" type="button">最初から生きる（0歳から）</button>
+      <button class="btn-line" id="btn-save" type="button">結果カード画像を保存</button>
+      <button class="btn-line" id="btn-share" type="button">Xでシェア</button>
+    </div>
+    <div id="title-best"></div>
+    <div id="title-reinc"></div>
+    <div id="rush-bg"></div>
+    <div class="cutin" id="cutin"><div id="cutin-text"></div></div>
+    <div class="safe-pop" id="safe-pop">セーフ！</div>
+    <div class="edge-flash" id="edge-flash"></div>
+    <div class="zawa" id="zawa">ざわ…ざわ…</div>
+    <div class="wave-ov" id="wave-ov"></div>
+  </div>
+  <canvas id="card-canvas" width="1200" height="630" class="hidden"></canvas>
+  <div class="save-ov hidden" id="save-ov" role="dialog" aria-modal="true" aria-label="結果カード画像の保存">
+    <div class="save-panel">
+      <p class="save-title">結果の画像ができました</p>
+      <img id="save-img" alt="地下アイドルスロットの結果カード画像" />
+      <p class="save-note">画像を長押しすると保存できます</p>
+      <button class="btn-line" id="btn-save-share" type="button">画像を共有</button>
+      <button class="btn-line" id="btn-save-dl" type="button">画像を保存</button>
+      <button class="btn-line" id="btn-save-close" type="button">閉じる</button>
+      <p class="save-msg hidden" id="save-msg"></p>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">このゲームは JavaScript を使います。ブラウザの設定で使えるようにしてください。</p></noscript>
+
+  <script src="js/engine-1.js"></script>
+  <script src="js/engine-2.js"></script>
+  <script src="js/engine-3.js"></script>
+  <!-- 順位は押した時だけ読む（サーバーの無料枠のため）。online.js が読み込み時に1回だけ取りに行くのを止める -->
+  <script>(function () { var f = window.fetch; window.__fetch0 = f; window.fetch = function (u) { return String(u).indexOf("/ranking?") >= 0 ? Promise.reject(new Error("later")) : f.apply(window, arguments); }; }());</script>
+  <script src="js/online.js"></script>
+  <script>window.fetch = window.__fetch0; delete window.__fetch0;</script>
+  <script src="js/audio.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
